@@ -9,7 +9,7 @@ cloudinary.config({
 
 const storage = new multer.memoryStorage();
 
-async function handleImageUpload(file) {
+async function imageUploadUtil(file) {
   const result = await cloudinary.uploader.upload(file, {
     resource_type: "auto",
   });
@@ -19,4 +19,4 @@ async function handleImageUpload(file) {
 
 const upload = multer({ storage });
 
-module.exports = { upload, handleImageUpload };
+module.exports = { upload, imageUploadUtil };
