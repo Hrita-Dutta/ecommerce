@@ -3,8 +3,8 @@ const {
   registerUser,
   loginUser,
   logoutUser,
-} = require("../controllers/auth/auth.controller");
-const authMiddleware = require("../middleware/auth-middleware");
+} = require("../../controllers/auth/auth.controller");
+const authMiddleware = require("../../middleware/auth-middleware");
 
 router.post("/register", registerUser);
 router.post("/login", loginUser);

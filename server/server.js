@@ -4,7 +4,8 @@ const mongoose = require("mongoose");
 const db = require("./database/db");
 const cookieParser = require("cookie-parser");
 const cors = require("cors");
-const authRouter = require("./routes/auth.routes");
+const authRouter = require("./routes/auth/auth.routes");
+const adminRouter = require("./routes/admin");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -30,6 +31,7 @@ app.use(
 app.use(cookieParser());
 app.use(express.json());
 app.use("/api/auth", authRouter);
+app.use("/api/admin", adminRouter);
 
 // server listening
 app.listen(PORT, () => {
