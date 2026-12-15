@@ -17,6 +17,7 @@ const CommonForm = ({
   setFormData,
   onSubmit,
   buttonText,
+  isBtnDisabled,
 }) => {
   function renderInputsByComponentType(getControlItem) {
     let element = null;
@@ -116,7 +117,7 @@ const CommonForm = ({
           </div>
         ))}
       </div>
-      <Button type="submit" className="mt-2 w-ful">
+      <Button disabled={isBtnDisabled} type="submit" className="mt-2 w-ful">
         {buttonText || "Submit"}
       </Button>
     </form>

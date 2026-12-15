@@ -24,7 +24,7 @@ export const addNewProduct = createAsyncThunk(
 
 export const fetchAllProducts = createAsyncThunk(
   "/products/fetchAllProducts",
-  async (formData) => {
+  async () => {
     const result = await axios.get(
       "http://localhost:5000/api/admin/product/get",
     );
@@ -50,7 +50,7 @@ export const editProduct = createAsyncThunk(
 
 export const deleteProduct = createAsyncThunk(
   "/products/deleteProduct",
-  async ({ id, formData }) => {
+  async (id) => {
     const result = await axios.delete(
       `http://localhost:5000/api/admin/product/delete/${id}`,
     );
