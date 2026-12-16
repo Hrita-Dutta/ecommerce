@@ -71,6 +71,7 @@ const loginUser = async (req, res) => {
         id: userExist._id,
         email: userExist.email,
         role: userExist.role,
+        userName: userExist.userName,
       },
       process.env.JWT_SECRET,
       { expiresIn: "1h" },
@@ -83,6 +84,7 @@ const loginUser = async (req, res) => {
         email: userExist.email,
         role: userExist.role,
         id: userExist._id,
+        userName: userExist.userName,
       },
     });
   } catch (err) {
