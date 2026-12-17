@@ -57,26 +57,18 @@ function HeaderRightContent() {
       </Button>
       <DropdownMenu>
         <DropdownMenuTrigger
-          render={
-            <button type="button" className="rounded-full">
-              <Avatar className="bg-black">
-                <AvatarFallback className="bg-black text-white font-extrabold">
-                  {user?.userName
-                    ?.trim()
-                    .split(" ")
-                    .map((name) => name[0])
-                    .join("")
-                    .toUpperCase()}
-                </AvatarFallback>
-              </Avatar>
-            </button>
-          }
+          render={<button type="button" className="rounded-full" />}
         >
-          {/* <Avatar className="bg-black">
+          <Avatar className="bg-black">
             <AvatarFallback className="bg-black text-white font-extrabold">
-              SM
+              {user?.userName
+                ?.trim()
+                .split(" ")
+                .map((name) => name[0])
+                .join("")
+                .toUpperCase()}
             </AvatarFallback>
-          </Avatar> */}
+          </Avatar>
         </DropdownMenuTrigger>
         <DropdownMenuContent side="right" className="w-56 ">
           <DropdownMenuGroup>
