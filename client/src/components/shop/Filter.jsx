@@ -4,7 +4,7 @@ import { Label } from "../ui/label";
 import { Checkbox } from "../ui/checkbox";
 import { Separator } from "../ui/separator";
 
-const ProductFilter = () => {
+const ProductFilter = ({ filters, handleFilter }) => {
   return (
     <div className="bg-background rounded-lg shadow-sm">
       <div className="p-4 border-b">
@@ -18,7 +18,16 @@ const ProductFilter = () => {
               <div className="grid gap-2 mt-2">
                 {filterOptions[keyItem].map((option) => (
                   <Label className="flex items-center gap-2 font-medium size-fit">
-                    <Checkbox className="border-gray-500" />
+                    <Checkbox
+                      checked={
+                        filters &&
+                        Object.keys(filters).length > 0 &&
+                        filters[keyItem] &&
+                        filters[keyItem].indexOf(option.id) > -1
+                      }
+                      onCheckedChange={() => handleFilter(keyItem, option.id)}
+                      className="border-gray-500"
+                    />
                     {option.label}
                   </Label>
                 ))}

@@ -195,6 +195,6 @@ export const filterOptions = {
 export const sortOptions = [
   { id: "price-lowtohigh", label: "Prict: Low to High" },
   { id: "price-hightolow", label: "Prict: High to Low" },
-  { id: "price-atoz", label: "Prict: A to Z" },
-  { id: "price-ztoa", label: "Prict: Z to A" },
+  { id: "title-atoz", label: "Title: A to Z" },
+  { id: "title-ztoa", label: "Title: Z to A" },
 ];
