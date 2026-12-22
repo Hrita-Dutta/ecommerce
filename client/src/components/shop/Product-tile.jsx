@@ -4,12 +4,10 @@ import { Button } from "@base-ui/react";
 import { brandOptionsMap, categoryOptionsMap } from "@/config";
 import { Badge } from "../ui/badge";
 
-const ShoppingProductTile = ({ product }) => {
-  console.log("product tile", product);
-
+const ShoppingProductTile = ({ product, handleGetProductDetails }) => {
   return (
     <Card className="w-full max-w-sm mx-auto p-0 ">
-      <div>
+      <div onClick={() => handleGetProductDetails(product?._id)}>
         {/* Top div */}
         <div className="relative">
           <img

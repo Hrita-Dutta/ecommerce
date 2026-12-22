@@ -14,7 +14,9 @@ const ProductFilter = ({ filters, handleFilter }) => {
         {Object.keys(filterOptions).map((keyItem) => (
           <Fragment>
             <div>
+              {/* Category and brand section */}
               <h3 className="text-base font-bold">{keyItem}</h3>
+              {/* Category and brand options section */}
               <div className="grid gap-2 mt-2">
                 {filterOptions[keyItem].map((option) => (
                   <Label className="flex items-center gap-2 font-medium size-fit">
