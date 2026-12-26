@@ -23,7 +23,7 @@ const addToCart = async (req, res) => {
     }
 
     // finding cart
-    let cart = await Cart.findONe({ userId });
+    let cart = await Cart.findOne({ userId });
 
     // if no cart present create one
     if (!cart) {
@@ -71,7 +71,7 @@ const fetchCartItems = async (req, res) => {
     // find cart
     // Get actual product information instead of just product IDs
     const cart = await Cart.findOne({ userId }).populate({
-      path: "item.productId",
+      path: "items.productId",
       select: "image title price salePrice",
     });
 
@@ -221,7 +221,7 @@ const deleteCartItem = async (req, res) => {
     // Save the updated cart in MongoDB
     await cart.save();
 
-    await Cart.populate({
+    await cart.populate({
       path: "items.productId",
       select: "image title price salePrice",
     });
