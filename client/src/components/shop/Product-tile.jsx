@@ -4,7 +4,11 @@ import { Button } from "@base-ui/react";
 import { brandOptionsMap, categoryOptionsMap } from "@/config";
 import { Badge } from "../ui/badge";
 
-const ShoppingProductTile = ({ product, handleGetProductDetails }) => {
+const ShoppingProductTile = ({
+  product,
+  handleGetProductDetails,
+  handleAddToCart,
+}) => {
   return (
     <Card className="w-full max-w-sm mx-auto p-0 ">
       <div onClick={() => handleGetProductDetails(product?._id)}>
@@ -47,10 +51,12 @@ const ShoppingProductTile = ({ product, handleGetProductDetails }) => {
           </div>
         </CardContent>
         {/* Footer div */}
-        <CardFooter>
-          <Button className="w-full">Add to cart</Button>
-        </CardFooter>
       </div>
+      <CardFooter>
+        <Button onClick={() => handleAddToCart(product._id)} className="w-full">
+          Add to cart
+        </Button>
+      </CardFooter>
     </Card>
   );
 };

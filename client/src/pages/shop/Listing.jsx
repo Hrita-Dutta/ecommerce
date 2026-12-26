@@ -9,7 +9,9 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { toast } from "@/components/ui/toast";
 import { sortOptions } from "@/config";
+import { addToCart, fetchCartItems } from "@/store/shop/cart-slice";
 import {
   fetchAllFilteredProducts,
   fetchProductDetails,
@@ -38,11 +40,13 @@ const ShopListing = () => {
   const { productList, productDetails } = useSelector(
     (state) => state.shopProducts,
   );
+  const { user } = useSelector((state) => state.auth);
   const [filters, setFilters] = useState({});
   const [sort, setSort] = useState(null);
   const [searchParams, setSearchParams] = useSearchParams();
   const [openDetailsDialog, setOpenDetailsDialog] = useState(false);
 
+  // hanle sorting
   function handleSort(value) {
     setSort(value);
   }
@@ -64,7 +68,6 @@ const ShopListing = () => {
       else cpyFilters[getSectionId].splice(indexOfCurrentOption, 1);
     }
 
-    console.log(cpyFilters);
     setFilters(cpyFilters);
     sessionStorage.setItem("filters", JSON.stringify(cpyFilters));
   }
@@ -73,6 +76,24 @@ const ShopListing = () => {
   function handleGetProductDetails(getCurrentProductId) {
     console.log("currentProductId", getCurrentProductId);
     dispatch(fetchProductDetails(getCurrentProductId));
+  }
+
+  // handling add to cart
+  function handleAddToCart(getCurrentProductId) {
+    dispatch(
+      addToCart({
+        userId: user?.id,
+        productId: getCurrentProductId,
+        quantity: 1,
+      }),
+    ).then((data) => {
+      if (data?.payload?.success) {
+        dispatch(fetchCartItems({ userId: user?.id }));
+        toast.add({
+          title: "Product is added to cart",
+        });
+      }
+    });
   }
 
   // for sorting list and filters
@@ -99,8 +120,6 @@ const ShopListing = () => {
   useEffect(() => {
     if (productDetails !== null) setOpenDetailsDialog(true);
   }, [productDetails]);
-
-  console.log("productDetails", productDetails);
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 p-4 md:p-6">
@@ -152,6 +171,7 @@ const ShopListing = () => {
                 <ShoppingProductTile
                   handleGetProductDetails={handleGetProductDetails}
                   product={productItem}
+                  handleAddToCart={handleAddToCart}
                 />
               ))
             : ""}
